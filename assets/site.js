@@ -293,7 +293,8 @@
       $("#metric-teams").title = results[1].reason?.message || "Team data unavailable.";
     }
     if (results[2].status === "fulfilled") {
-      $("#dashboard-standings").innerHTML = standingsTable(standingsEntries(results[2].value));
+      if (results[2].value?.error) showError($("#dashboard-standings"), new Error(results[2].value.error));
+      else $("#dashboard-standings").innerHTML = standingsTable(standingsEntries(results[2].value));
     } else showError($("#dashboard-standings"), results[2].reason);
   }
   function scheduleRender() {
