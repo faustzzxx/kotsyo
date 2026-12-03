@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Live NBA schedules, scores, team rosters, injuries and recent form.">
+  <title>Courtside NBA</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Courtside NBA overview">
+        <span class="brand-mark">◉</span>
+        <span>COURTSIDE<small>NBA INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-caption">LEAGUE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#overview" data-nav="overview"><span class="nav-icon">◫</span>Overview</a>
+        <a href="#schedule" data-nav="schedule"><span class="nav-icon">▦</span>Upcoming games<span class="live-pill">NBA</span></a>
+        <a href="#scoreboard" data-nav="scoreboard"><span class="nav-icon">◷</span>Games &amp; scores</a>
+        <a href="#teams" data-nav="teams"><span class="nav-icon">♧</span>Teams</a>
+        <a href="#players" data-nav="players"><span class="nav-icon">♙</span>Players</a>
+        <a href="#injuries" data-nav="injuries"><span class="nav-icon">＋</span>Injury report</a>
+        <a href="#form" data-nav="form"><span class="nav-icon">▤</span>Recent form</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="data-card"><span class="status-dot"></span><div><strong>Public NBA data</strong><small>Provided by ESPN</small></div></div>
+        <p class="sidebar-note">Independent fan-made website. Not affiliated with the NBA or ESPN.</p>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation">☰</button>
+          <span class="crumb">NBA <span>/</span> <b id="page-label">Overview</b></span>
+        </div>
+        <label class="top-search"><span>⌕</span><input id="global-search" type="search" placeholder="Search NBA teams…" aria-label="Search NBA teams"><kbd>/</kbd></label>
+        <a class="top-schedule" href="#schedule"><i></i> NBA SCHEDULE <span>›</span></a>
+      </header>
+      <div class="content" id="app" aria-live="polite">
+        <div class="loading-state">Loading Courtside…</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
