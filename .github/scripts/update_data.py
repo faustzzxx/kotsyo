@@ -4,6 +4,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -21,6 +22,17 @@ def fetch_json(path):
         if response.status != 200:
             raise RuntimeError(f"ESPN returned HTTP {response.status} for {path}")
         return json.load(response)
+
+
+def fetch_optional_json(path):
+    try:
+        return fetch_json(path)
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        message = f"ESPN endpoint {error.url} returned HTTP 404; standings are unavailable."
+        print(f"Warning: {message}")
+        return {"error": message}
 
 
 def save_json(path, data):
@@ -60,7 +72,7 @@ def main():
     if not teams:
         raise RuntimeError("The ESPN teams response did not contain any NBA teams.")
     save_json(output / "teams.json", teams_data)
-    save_json(output / "standings.json", fetch_json("standings"))
+    save_json(output / "standings.json", fetch_optional_json("standings"))
     save_json(output / "injuries.json", fetch_json("injuries"))
 
     dates = [today + timedelta(days=offset) for offset in range(-29, 15)]
